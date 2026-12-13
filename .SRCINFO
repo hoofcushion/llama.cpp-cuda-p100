@@ -61,10 +61,10 @@ pkgbase = llama.cpp-cuda-p100-git
 	source = llama.cpp.conf
 	source = llama.cpp.service
 	sha256sums = SKIP
-	sha256sums = 53fa70cfe40cb8a3ca432590e4f76561df0f129a31b121c9b4b34af0da7c4d87
-	sha256sums = e63f80406097b53101eca107c6b8eb78e37db742a2da4034438935a551755701
+	sha256sums = SKIP
+	sha256sums = SKIP
 	b2sums = SKIP
-	b2sums = 088e6b702e42bf1af019f69c8a85b0cd1196599e12f196e086ea1271e1800540947d1b51e3500821ec4556386f8e3c8217c0ad03570b764b85016827648939e7
-	b2sums = f2f329b71ec6de9a8afacedb69d5769e3c47c392c005ec73103b9084e8282cefe92111cf52842bc15016c496b39f2a558bedf76054316855169ad3f74aa6d7cd
+	b2sums = SKIP
+	b2sums = SKIP
 
 pkgname = llama.cpp-cuda-p100-git

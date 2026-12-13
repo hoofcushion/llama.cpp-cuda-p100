@@ -3,7 +3,7 @@
 : "${_aur_llamacpp_build_universal:=${aur_llamacpp_build_universal:-false}}"
 pkgname=llama.cpp-cuda-p100-git
 _pkgname="llama.cpp"
-pkgver=b13252.r2.5e2a182d83
+pkgver=b12946.r1.08cd108a1
 pkgrel=1
 pkgdesc="Port of Facebook's LLaMA model in C/C++ (CUDA, optimized for NVIDIA P100 / sm_60)"
 arch=(x86_64)
@@ -60,7 +60,8 @@ pkgver() {
 }
 
 build() {
-  rm -rf build
+  # 不再 rm -rf build：保留 CMake/Ninja 缓存，只增量编译改动过的文件。
+  # 若改了关键 CMake 选项（如 CUDA 架构）出现异常，手动 rm -rf build 一次即可。
 
   if [[ -z "${CUDACXX:-}" ]]; then
     for _cuda_candidate in /opt/cuda-12.9/bin/nvcc /opt/cuda-12.8/bin/nvcc /opt/cuda/bin/nvcc /usr/local/cuda/bin/nvcc; do
@@ -100,6 +101,9 @@ build() {
     -DGGML_CUDA_NCCL=OFF
     -DCMAKE_CUDA_ARCHITECTURES=60
     -DCMAKE_CUDA_COMPILER="${CUDACXX}"
+    -DCMAKE_C_COMPILER_LAUNCHER=ccache
+    -DCMAKE_CXX_COMPILER_LAUNCHER=ccache
+    -DCMAKE_CUDA_COMPILER_LAUNCHER=ccache
   )
 
   if [[ ${_aur_llamacpp_build_universal} == true ]]; then
