@@ -4,3 +4,4 @@ pkg/
 src/
 build/
 *.log
+llama.cpp/
