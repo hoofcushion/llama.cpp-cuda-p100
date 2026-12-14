@@ -3,7 +3,7 @@
 : "${_aur_llamacpp_build_universal:=${aur_llamacpp_build_universal:-false}}"
 pkgname=llama.cpp-cuda-p100-git
 _pkgname="llama.cpp"
-pkgver=b12946.r1.08cd108a1
+pkgver=b13253.r5.0f8f3d7b93
 pkgrel=1
 pkgdesc="Port of Facebook's LLaMA model in C/C++ (CUDA, optimized for NVIDIA P100 / sm_60)"
 arch=(x86_64)
@@ -35,7 +35,7 @@ optdepends=(
 )
 provides=(
   "llama.cpp" libggml ggml ggml-cuda-git
-  libggml.so libggml-base.so libggml-cpu.so libggml-cuda.so libggml-rpc.so
+  libggml.so libggml-base.so libggml-cpu.so libggml-cuda.so
   libllama.so libllama-common.so libmtmd.so
   libllama-server-impl.so libllama-cli-impl.so libllama-quantize-impl.so
   libllama-perplexity-impl.so libllama-fit-params-impl.so libllama-completion-impl.so
@@ -93,12 +93,12 @@ build() {
     -DLLAMA_BUILD_SERVER=ON
     -DLLAMA_BUILD_EXAMPLES=OFF
     -DLLAMA_BUILD_TESTS=OFF
-    -DLLAMA_CURL=ON
     -DLLAMA_OPENSSL=ON
     -DLLAMA_BUILD_NUMBER="${_build_number}"
     -DLLAMA_BUILD_COMMIT="${_commit_id}"
     -DGGML_CUDA=ON
     -DGGML_CUDA_NCCL=OFF
+    -DGGML_UNITY_BUILD=ON
     -DCMAKE_CUDA_ARCHITECTURES=60
     -DCMAKE_CUDA_COMPILER="${CUDACXX}"
     -DCMAKE_C_COMPILER_LAUNCHER=ccache
@@ -118,7 +118,7 @@ build() {
   fi
 
   cmake "${_cmake_options[@]}"
-  cmake --build build
+  cmake --build build -j"$(nproc)"
 }
 
 package() {
