@@ -48,3 +48,10 @@ sudo systemctl enable --now llama.cpp
 ## License
 
 PKGBUILD 以 MIT 发布。llama.cpp 上游为 MIT。
+
+## 验证环境
+
+- GPU: NVIDIA Tesla P100-PCIE-16GB (sm_60)
+- CUDA: 12.x
+- 模型: Gemma-4-12B-OBLITERATED-Q4_K_M.gguf
+- 实测: 生成 ~24.9 tok/s，预填充 ~41.2 tok/s（`-ngl 99 -c 4096`）
